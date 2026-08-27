@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Store</title>
+  <style>
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    margin: 20px;
+
+    background-color: #f4f4f9;
+
+}
+
+.controls {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+.search-box, .sort-buttons, .category-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+input[type="text"] {
+
+    padding: 8px 12px;
+
+    width: 250px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 4px;
+
+}
+
+button {
+
+    padding: 8px 16px;
+
+    border: none;
+
+    background-color: #007bff;
+
+    color: white;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+
+}
+
+button:hover {
+
+    background-color: #0056b3;
+
+}
+
+.product-count {
+
+    font-size: 1.2rem;
+
+    font-weight: bold;
+
+}
+
+.apicard {
+
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+
+    gap: 20px;
+
+}
+
+.card {
+
+    background: rgb(253, 130, 253);
+
+    border: 1px solid #ddd;
+
+    border-radius: 20px;
+
+    padding: 15%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    box-shadow: 0 2px 5px rgba(231, 14, 14, 0.1);
+
+}
+
+.card img {
+
+    max-width: 100%;
+
+    height: 150px;
+
+    object-fit: contain;
+
+    margin-bottom: 20px;
+
+}
+
+.card h3 {
+
+    font-size: 1.3rem;
+
+    margin: 10px 0 5px;
+
+}
+
+.card .category {
+
+    font-size: 0.85rem;
+
+    color: #666;
+
+    text-transform: capitalize;
+
+}
+
+.card .price {
+
+
+    font-size: 1.2rem;
+
+    font-weight: bold;
+
+    color: #28a745;
+
+    margin: 8px 0;
+
+}
+
+.card .description {
+
+    font-size: 0.85rem;
+
+    color: #555;
+
+    margin-bottom: 12px;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 3;
+
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+}
+
+</style>
+</head>
+<body>
+
+
+  <div class="product-count" id="total-count">Total Products: 0</div>
+
+  <div class="controls">
+   
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search product">
+      <button id="search-btn">Search</button>
+    </div>
+
+    
+    <div class="sort-buttons">
+      <button id="sort-low-high">Low → High</button>
+      <button id="sort-high-low">High → Low</button>
+    </div>
+
+    
+    <div class="category-buttons" id="category-container"></div>
+  </div>
+
+  
+  <div class="apicard" id="product-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
